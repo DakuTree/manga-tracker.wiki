@@ -93,10 +93,10 @@
 	Options -MultiViews -Indexes
 
 	#Always HTTPS, no WWW.
-	<If "%{HTTP_HOST} == 'static.dev.gemushi.net'">
+	<If "%{HTTP_HOST} == 'static.dev.tracker.codeanimu.net'">
 		Redirect permanent / https://static.dev.tracker.codeanimu.net/
 	</If>
-	<ElseIf "%{HTTP_HOST} == 'static.test.gemushi.net'">
+	<ElseIf "%{HTTP_HOST} == 'static.test.tracker.codeanimu.net'">
 		Redirect permanent / https://static.test.tracker.codeanimu.net/
 	</ElseIf>
 	<Else>
