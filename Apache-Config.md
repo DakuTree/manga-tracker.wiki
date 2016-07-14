@@ -1,0 +1,146 @@
+##### tracker.codeanimu.net.conf
+```apache
+<VirtualHost *:80>
+	ServerName tracker.codeanimu.net
+	ServerAlias dev.tracker.codeanimu.net
+	ServerAlias test.tracker.codeanimu.net
+
+	ServerAdmin admin@codeanimu.net
+
+	# Available loglevels: trace8, ..., trace1, debug, info, notice, warn, error, crit, alert, emerg.
+	# It is also possible to configure the loglevel for particular modules, e.g.
+	#LogLevel info ssl:warn
+
+	ErrorLog ${APACHE_LOG_DIR}/tracker.codeanimu.net/error.log
+	CustomLog ${APACHE_LOG_DIR}/tracker.codeanimu.net/access.log combined
+
+	# OPTIONS
+	Options -MultiViews
+
+	#Always HTTPS, no WWW.
+	<If "%{HTTP_HOST} == 'dev.tracker.codeanimu.net'">
+		Redirect permanent / https://dev.tracker.codeanimu.net/
+	</If>
+	<ElseIf "%{HTTP_HOST} == 'test.tracker.codeanimu.net'">
+		Redirect permanent / https://test.tracker.codeanimu.net/
+	</ElseIf>
+	<Else>
+		Redirect permanent / https://tracker.codeanimu.net/
+	</Else>
+</VirtualHost>
+```
+
+##### tracker.codeanimu.net-le-ssl.conf
+```apache
+<IfModule mod_ssl.c>
+	<VirtualHost *:443>
+		ServerName tracker.codeanimu.net
+		ServerAlias dev.tracker.codeanimu.net
+		ServerAlias test.tracker.codeanimu.net
+
+		ServerAdmin admin@codeanimu.net
+
+		VirtualDocumentRoot /var/www/tracker.codeanimu.net/%1/public_html/public
+
+		# Available loglevels: trace8, ..., trace1, debug, info, notice, warn, error, crit, alert, emerg.
+		# It is also possible to configure the loglevel for particular modules, e.g.
+		#LogLevel info ssl:warn
+
+		ErrorLog ${APACHE_LOG_DIR}/tracker.codeanimu.net/error.log
+		CustomLog ${APACHE_LOG_DIR}/tracker.codeanimu.net/access.log combined
+
+		#https://developer.mozilla.org/en-US/docs/Web/Security/HTTP_strict_transport_security
+		Header always set Strict-Transport-Security "max-age=16070400; includeSubDomains"
+
+		#SSL
+		SSLCertificateFile /etc/letsencrypt/live/tracker.codeanimu.net/fullchain.pem
+		SSLCertificateKeyFile /etc/letsencrypt/live/tracker.codeanimu.net/privkey.pem
+		Include /etc/letsencrypt/options-ssl-apache.conf
+
+		# OPTIONS
+		Options -MultiViews
+
+		## Caching ##
+		<FilesMatch "\.min\.(js|css)$">
+			ExpiresActive On
+			ExpiresDefault "access plus 1 week"
+		</FilesMatch>
+
+		SetEnvIf Host tracker.codeanimu.net$      CI_ENV=production
+		SetEnvIf Host dev.tracker.codeanimu.net$  CI_ENV=development
+		SetEnvIf Host test.tracker.codeanimu.net$ CI_ENV=testing
+	</VirtualHost>
+</IfModule>
+```
+
+##### static.tracker.codeanimu.net.conf
+```apache
+<VirtualHost *:80>
+	ServerName tracker.codeanimu.net
+	ServerAlias dev.tracker.codeanimu.net
+	ServerAlias test.tracker.codeanimu.net
+
+	ServerAdmin admin@codeanimu.net
+
+	# Available loglevels: trace8, ..., trace1, debug, info, notice, warn, error, crit, alert, emerg.
+	# It is also possible to configure the loglevel for particular modules, e.g.
+	#LogLevel info ssl:warn
+
+	ErrorLog ${APACHE_LOG_DIR}/tracker.codeanimu.net/error.log
+	CustomLog ${APACHE_LOG_DIR}/tracker.codeanimu.net/access.log combined
+
+	# OPTIONS
+	Options -MultiViews -Indexes
+
+	#Always HTTPS, no WWW.
+	<If "%{HTTP_HOST} == 'static.dev.gemushi.net'">
+		Redirect permanent / https://static.dev.tracker.codeanimu.net/
+	</If>
+	<ElseIf "%{HTTP_HOST} == 'static.test.gemushi.net'">
+		Redirect permanent / https://static.test.tracker.codeanimu.net/
+	</ElseIf>
+	<Else>
+		Redirect permanent / https://static.tracker.codeanimu.net/
+	</Else>
+</VirtualHost>
+```
+
+##### static.tracker.codeanimu.net-le-ssl.conf
+```apache
+<IfModule mod_ssl.c>
+	<VirtualHost *:443>
+		ServerName static.tracker.codeanimu.net
+		ServerAlias static.dev.tracker.codeanimu.net
+		ServerAlias static.test.tracker.codeanimu.net
+
+		ServerAdmin admin@codeanimu.net
+
+		VirtualDocumentRoot /var/www/tracker.codeanimu.net/%2/public_html/public/assets
+	
+		# Available loglevels: trace8, ..., trace1, debug, info, notice, warn, error, crit, alert, emerg.
+		# It is also possible to configure the loglevel for particular modules, e.g.
+		#LogLevel info ssl:warn
+
+		ErrorLog ${APACHE_LOG_DIR}/tracker.codeanimu.net/error.log
+		CustomLog ${APACHE_LOG_DIR}/tracker.codeanimu.net/access.log combined
+
+		#https://developer.mozilla.org/en-US/docs/Web/Security/HTTP_strict_transport_security
+		Header always set Strict-Transport-Security "max-age=16070400; includeSubDomains"
+
+		#SSL
+		SSLCertificateFile /etc/letsencrypt/live/tracker.codeanimu.net/fullchain.pem
+		SSLCertificateKeyFile /etc/letsencrypt/live/tracker.codeanimu.net/privkey.pem
+		Include /etc/letsencrypt/options-ssl-apache.conf
+
+		### OPTIONS ###
+		Options -MultiViews -Indexes
+		#CHECK: Does this even work without specifying directory?
+
+		## Caching ##
+		<FilesMatch "\.min\.(js|css)$">
+			ExpiresActive On
+			ExpiresDefault "access plus 1 week"
+		</FilesMatch>
+	</VirtualHost>
+</IfModule>
+```
