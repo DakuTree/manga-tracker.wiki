@@ -69,6 +69,27 @@
 		SetEnvIf Host tracker.codeanimu.net$      CI_ENV=production
 		SetEnvIf Host dev.tracker.codeanimu.net$  CI_ENV=development
 		SetEnvIf Host test.tracker.codeanimu.net$ CI_ENV=testing
+
+		<Directory />
+			RewriteEngine On
+
+			#TODO: Remove this on production.
+			RewriteCond %{HTTP_HOST} ^tracker.codeanimu.net$ [NC]
+			RewriteRule ^favicon\.ico$ favicon.production.ico [NC,QSA]
+			RewriteCond %{HTTP_HOST} ^test.tracker.codeanimu.net$ [NC]
+			RewriteRule ^favicon\.ico$  favicon.testing.ico [NC,QSA]
+			RewriteCond %{HTTP_HOST} ^dev.tracker.codeanimu.net$ [NC]
+			RewriteRule ^favicon\.ico$ favicon.development.ico [NC,QSA]
+
+			RewriteCond %{REQUEST_FILENAME} !-f
+			RewriteCond %{REQUEST_FILENAME} !-d
+			RewriteRule ^(.*)$ index.php/$1 [L]
+		</Directory>
+		
+		#TEMP
+		<LocationMatch "/ajax/userscript/update$">
+			Header add Access-Control-Allow-Origin "*"
+		</LocationMatch>
 	</VirtualHost>
 </IfModule>
 ```
