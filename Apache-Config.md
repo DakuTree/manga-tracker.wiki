@@ -56,7 +56,7 @@
 	
 		#Restrict dev to local
 		<If "%{HTTP_HOST} == 'dev.trackr.moe'">
-			Require expr %{REMOTE_ADDR} == '-'
+			Require expr %{REMOTE_ADDR} == 'MY_IP'
 		</If>
 
 		# OPTIONS
@@ -73,19 +73,19 @@
 		SetEnvIf Host dev.trackr.moe$  CI_ENV=development
 
 		# Rewrite favicon & index.php
+		# LogLevel alert rewrite:trace6
 		<Directory />
 			RewriteEngine On
 
 			#TODO: Remove this on production.
-			RewriteCond %{HTTP_HOST} ^trackr.moe$ [NC]
-			RewriteRule ^favicon\.ico$ favicon.production.ico [NC,QSA]
-			RewriteCond %{HTTP_HOST} ^test.trackr.moe$ [NC]
-			RewriteRule ^favicon\.ico$  favicon.testing.ico [NC,QSA]
+			RewriteCond %{HTTP_HOST} ^trackr.moe [NC]
+			RewriteRule favicon\.ico$ favicon.production.ico [NC,QSA]
 			RewriteCond %{HTTP_HOST} ^dev.trackr.moe$ [NC]
-			RewriteRule ^favicon\.ico$ favicon.development.ico [NC,QSA]
+			RewriteRule favicon\.ico$ favicon.development.ico [NC,QSA]
 
 			RewriteCond %{REQUEST_FILENAME} !-f
 			RewriteCond %{REQUEST_FILENAME} !-d
+			RewriteCond %{REQUEST_URI} !^/favicon\.ico$
 			RewriteRule ^(.*)$ index.php/$1 [L]
 		</Directory>
 
