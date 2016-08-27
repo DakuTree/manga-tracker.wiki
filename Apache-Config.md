@@ -1,92 +1,95 @@
-##### tracker.codeanimu.net.conf
+##### traackr.conf
 ```apache
 <VirtualHost *:80>
-	ServerName tracker.codeanimu.net
-	ServerAlias dev.tracker.codeanimu.net
-	ServerAlias test.tracker.codeanimu.net
+	ServerName trackr.moe
+	ServerAlias dev.trackr.moe #We probably shouldn't enable this...
+	ServerAlias www.trackr.moe
 
-	ServerAdmin admin@codeanimu.net
+	ServerAdmin admin@trackr.moe
 
-	# Available loglevels: trace8, ..., trace1, debug, info, notice, warn, error, crit, alert, emerg.
-	# It is also possible to configure the loglevel for particular modules, e.g.
 	#LogLevel info ssl:warn
 
-	ErrorLog ${APACHE_LOG_DIR}/tracker.codeanimu.net/error.log
-	CustomLog ${APACHE_LOG_DIR}/tracker.codeanimu.net/access.log combined
+	ErrorLog ${APACHE_LOG_DIR}/trackr.moe/error.log
+	CustomLog ${APACHE_LOG_DIR}/trackr.moe/access.log combined
 
 	# OPTIONS
-	Options -MultiViews
+	Options -MultiViews -Indexes
 
-	#Always HTTPS, no WWW.
-	<If "%{HTTP_HOST} == 'dev.tracker.codeanimu.net'">
-		Redirect permanent / https://dev.tracker.codeanimu.net/
+	#Redirect non-www to www & http to https
+	<If "%{HTTP_HOST} == 'dev.trackr.moe'">
+		Redirect permanent / https://dev.trackr.moe/
 	</If>
-	<ElseIf "%{HTTP_HOST} == 'test.tracker.codeanimu.net'">
-		Redirect permanent / https://test.tracker.codeanimu.net/
-	</ElseIf>
 	<Else>
-		Redirect permanent / https://tracker.codeanimu.net/
+		Redirect permanent / https://trackr.moe
 	</Else>
 </VirtualHost>
 ```
 
-##### tracker.codeanimu.net-le-ssl.conf
+##### trackr.moe-le-ssl.conf
 ```apache
 <IfModule mod_ssl.c>
 	<VirtualHost *:443>
-		ServerName tracker.codeanimu.net
-		ServerAlias dev.tracker.codeanimu.net
-		ServerAlias test.tracker.codeanimu.net
+		ServerName trackr.moe
+		ServerAlias dev.trackr.moe #We probably shouldn't enable this...
+		ServerAlias www.trackr.moe
 
-		ServerAdmin admin@codeanimu.net
+		ServerAdmin admin@trackr.moe
 
-		VirtualDocumentRoot /var/www/tracker.codeanimu.net/%1/public_html/public
-
-		# Available loglevels: trace8, ..., trace1, debug, info, notice, warn, error, crit, alert, emerg.
-		# It is also possible to configure the loglevel for particular modules, e.g.
+		VirtualDocumentRoot /var/www/trackr.moe/%1/public_html/public
 		#LogLevel info ssl:warn
 
-		ErrorLog ${APACHE_LOG_DIR}/tracker.codeanimu.net/error.log
-		CustomLog ${APACHE_LOG_DIR}/tracker.codeanimu.net/access.log combined
+		ErrorLog ${APACHE_LOG_DIR}/trackr.moe/error.log
+		CustomLog ${APACHE_LOG_DIR}/trackr.moe/access.log combined
 
 		#https://developer.mozilla.org/en-US/docs/Web/Security/HTTP_strict_transport_security
 		Header always set Strict-Transport-Security "max-age=16070400; includeSubDomains"
 
 		#SSL
-		SSLCertificateFile /etc/letsencrypt/live/tracker.codeanimu.net/fullchain.pem
-		SSLCertificateKeyFile /etc/letsencrypt/live/tracker.codeanimu.net/privkey.pem
+		SSLCertificateFile /etc/letsencrypt/live/static.trackr.moe/fullchain.pem
+		SSLCertificateKeyFile /etc/letsencrypt/live/static.trackr.moe/privkey.pem
 		Include /etc/letsencrypt/options-ssl-apache.conf
 
-		# OPTIONS
-		Options -MultiViews
+		#Redirect www to non-www
+		<If "%{HTTP_HOST} == 'www.trackr.moe'">
+			Redirect permanent / https://trackr.moe/
+		</If>
+	
+		#Restrict dev to local
+		<If "%{HTTP_HOST} == 'dev.trackr.moe'">
+			Require expr %{REMOTE_ADDR} == '-'
+		</If>
 
-		## Caching ##
+		# OPTIONS
+		Options -MultiViews -Indexes
+
+		# CACHING
 		<FilesMatch "\.min\.(js|css)$">
 			ExpiresActive On
 			ExpiresDefault "access plus 1 week"
 		</FilesMatch>
 
-		SetEnvIf Host tracker.codeanimu.net$      CI_ENV=production
-		SetEnvIf Host dev.tracker.codeanimu.net$  CI_ENV=development
-		SetEnvIf Host test.tracker.codeanimu.net$ CI_ENV=testing
+		### SETUP ENVIROMENT ###
+		SetEnvIf Host trackr.moe$      CI_ENV=production
+		SetEnvIf Host dev.trackr.moe$  CI_ENV=development
 
+		# Rewrite favicon & index.php
 		<Directory />
 			RewriteEngine On
 
 			#TODO: Remove this on production.
-			RewriteCond %{HTTP_HOST} ^tracker.codeanimu.net$ [NC]
+			RewriteCond %{HTTP_HOST} ^trackr.moe$ [NC]
 			RewriteRule ^favicon\.ico$ favicon.production.ico [NC,QSA]
-			RewriteCond %{HTTP_HOST} ^test.tracker.codeanimu.net$ [NC]
+			RewriteCond %{HTTP_HOST} ^test.trackr.moe$ [NC]
 			RewriteRule ^favicon\.ico$  favicon.testing.ico [NC,QSA]
-			RewriteCond %{HTTP_HOST} ^dev.tracker.codeanimu.net$ [NC]
+			RewriteCond %{HTTP_HOST} ^dev.trackr.moe$ [NC]
 			RewriteRule ^favicon\.ico$ favicon.development.ico [NC,QSA]
 
 			RewriteCond %{REQUEST_FILENAME} !-f
 			RewriteCond %{REQUEST_FILENAME} !-d
 			RewriteRule ^(.*)$ index.php/$1 [L]
 		</Directory>
-		
-		#TEMP
+
+		#TEMP | Allow CORS for userscript
 		<LocationMatch "/ajax/userscript/update$">
 			Header add Access-Control-Allow-Origin "*"
 		</LocationMatch>
@@ -94,70 +97,64 @@
 </IfModule>
 ```
 
-##### static.tracker.codeanimu.net.conf
+##### static.trackr.moe.conf
 ```apache
 <VirtualHost *:80>
-	ServerName tracker.codeanimu.net
-	ServerAlias dev.tracker.codeanimu.net
-	ServerAlias test.tracker.codeanimu.net
+	ServerName static.trackr.moe
+	ServerAlias static.dev.trackr.moe
 
-	ServerAdmin admin@codeanimu.net
+	ServerAdmin admin@trackr.moe
 
-	# Available loglevels: trace8, ..., trace1, debug, info, notice, warn, error, crit, alert, emerg.
-	# It is also possible to configure the loglevel for particular modules, e.g.
 	#LogLevel info ssl:warn
 
-	ErrorLog ${APACHE_LOG_DIR}/tracker.codeanimu.net/error.log
-	CustomLog ${APACHE_LOG_DIR}/tracker.codeanimu.net/access.log combined
+	ErrorLog ${APACHE_LOG_DIR}/trackr.moe/error.log
+	CustomLog ${APACHE_LOG_DIR}/trackr.moe/access.log combined
 
 	# OPTIONS
 	Options -MultiViews -Indexes
 
-	#Always HTTPS, no WWW.
-	<If "%{HTTP_HOST} == 'static.dev.tracker.codeanimu.net'">
-		Redirect permanent / https://static.dev.tracker.codeanimu.net/
+	#Redirect http to https
+	<If "%{HTTP_HOST} == 'static.dev.trackr.moe'">
+		Redirect permanent / https://static.dev.trackr.moe/
 	</If>
-	<ElseIf "%{HTTP_HOST} == 'static.test.tracker.codeanimu.net'">
-		Redirect permanent / https://static.test.tracker.codeanimu.net/
-	</ElseIf>
 	<Else>
-		Redirect permanent / https://static.tracker.codeanimu.net/
+		Redirect permanent / http://static.trackr.moe
 	</Else>
 </VirtualHost>
 ```
 
-##### static.tracker.codeanimu.net-le-ssl.conf
+##### static.trackr.moe-le-ssl.conf
 ```apache
 <IfModule mod_ssl.c>
 	<VirtualHost *:443>
-		ServerName static.tracker.codeanimu.net
-		ServerAlias static.dev.tracker.codeanimu.net
-		ServerAlias static.test.tracker.codeanimu.net
+		ServerName static.trackr.moe
+		ServerAlias static.dev.trackr.moe #We probably shouldn't enable this..
 
-		ServerAdmin admin@codeanimu.net
+		ServerAdmin admin@trackr.moe
 
-		VirtualDocumentRoot /var/www/tracker.codeanimu.net/%2/public_html/public/assets
-	
-		# Available loglevels: trace8, ..., trace1, debug, info, notice, warn, error, crit, alert, emerg.
-		# It is also possible to configure the loglevel for particular modules, e.g.
+		VirtualDocumentRoot /var/www/trackr.moe/%2/public_html/public/assets
 		#LogLevel info ssl:warn
 
-		ErrorLog ${APACHE_LOG_DIR}/tracker.codeanimu.net/error.log
-		CustomLog ${APACHE_LOG_DIR}/tracker.codeanimu.net/access.log combined
+		ErrorLog ${APACHE_LOG_DIR}/trackr.moe/error.log
+		CustomLog ${APACHE_LOG_DIR}/trackr.moe/access.log combined
 
 		#https://developer.mozilla.org/en-US/docs/Web/Security/HTTP_strict_transport_security
 		Header always set Strict-Transport-Security "max-age=16070400; includeSubDomains"
 
 		#SSL
-		SSLCertificateFile /etc/letsencrypt/live/tracker.codeanimu.net/fullchain.pem
-		SSLCertificateKeyFile /etc/letsencrypt/live/tracker.codeanimu.net/privkey.pem
+		SSLCertificateFile /etc/letsencrypt/live/static.trackr.moe/fullchain.pem
+		SSLCertificateKeyFile /etc/letsencrypt/live/static.trackr.moe/privkey.pem
 		Include /etc/letsencrypt/options-ssl-apache.conf
 
-		### OPTIONS ###
-		Options -MultiViews -Indexes
-		#CHECK: Does this even work without specifying directory?
+		#Restrict dev to local
+		<If "%{HTTP_HOST} == 'dev.static.trackr.moe'">
+			Require expr %{REMOTE_ADDR} == '-'
+		</If>
 
-		## Caching ##
+		# OPTIONS
+		Options -MultiViews -Indexes
+
+		# CACHING
 		<FilesMatch "\.min\.(js|css)$">
 			ExpiresActive On
 			ExpiresDefault "access plus 1 week"
