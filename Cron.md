@@ -13,4 +13,8 @@ crontab
 
 #Run tracker updater every 6 hours
 0 */4 * * * sh /var/www/trackr.moe/dev/public_html/_scripts/update.sh
+
+#Run site tests
+0 22 * * * bash /var/www/trackr.moe/dev/public_html/_scripts/test_sites.sh
+
 ```
