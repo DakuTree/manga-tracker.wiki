@@ -53,11 +53,6 @@
 		<If "%{HTTP_HOST} == 'www.trackr.moe'">
 			Redirect permanent / https://trackr.moe/
 		</If>
-	
-		#Restrict dev to local
-		<If "%{HTTP_HOST} == 'dev.trackr.moe'">
-			Require expr %{REMOTE_ADDR} == 'MY_IP'
-		</If>
 
 		# OPTIONS
 		Options -MultiViews -Indexes
