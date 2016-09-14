@@ -1,5 +1,5 @@
 crontab
-```apache
+```cron
 # Edit this file to introduce tasks to be run by cron.
 # For example, you can run a backup of all your user accounts
 # at 5 a.m every week with:
@@ -12,9 +12,11 @@ crontab
 0 0 4 1 * for i in /etc/webalizer/*.conf; do webalizer -c $i; done;
 
 #Run tracker updater every 6 hours
-0 */4 * * * sh /var/www/trackr.moe/dev/public_html/_scripts/update.sh
+0 */4 * * * sh /var/www/trackr.moe/trackr/public_html/_scripts/update.sh > /var/log/cron.log
 
 #Run site tests
-0 22 * * * bash /var/www/trackr.moe/dev/public_html/_scripts/test_sites.sh
+0 22 * * * bash /var/www/trackr.moe/trackr/public_html/_scripts/test_sites.sh > /var/log/cron.log
 
+#Server Backup
+0 23 * * * sh /var/www/trackr.moe/trackr/public_html/_scripts/backup_server.sh > /var/log/cron.log
 ```
