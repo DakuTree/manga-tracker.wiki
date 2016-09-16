@@ -15,8 +15,8 @@ crontab
 0 */4 * * * perl /var/www/trackr.moe/trackr/public_html/_scripts/update_titles.pl > /var/log/cron.log
 
 #Run site tests
-0 22 * * * perl /var/www/trackr.moe/trackr/public_html/scripts/test_sites.pl > /var/log/cron.log
+0 22 * * * perl /var/www/trackr.moe/trackr/public_html/_scripts/test_sites.pl > /var/log/cron.log
 
 #Server Backup
-0 23 * * * sh /var/www/trackr.moe/trackr/public_html/_scripts/backup_server.sh > /var/log/cron.log
+0 23 * * * perl /var/www/trackr.moe/trackr/public_html/_scripts/backup_server.pl > /var/log/cron.log
 ```
