@@ -85,7 +85,7 @@
 		</Directory>
 
 		#TEMP | Allow CORS for userscript
-		<LocationMatch "/ajax/userscript/update$">
+		<LocationMatch "/ajax/userscript/(update|report_bug|favourite)$">
 			Header add Access-Control-Allow-Origin "*"
 		</LocationMatch>
 	</VirtualHost>
