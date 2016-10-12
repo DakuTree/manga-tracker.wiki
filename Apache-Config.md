@@ -20,7 +20,7 @@
 		Redirect permanent / https://dev.trackr.moe/
 	</If>
 	<Else>
-		Redirect permanent / https://trackr.moe
+		Redirect permanent / https://trackr.moe/
 	</Else>
 </VirtualHost>
 ```
