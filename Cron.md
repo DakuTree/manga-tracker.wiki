@@ -1,13 +1,14 @@
 crontab
 ```cron
-# Edit this file to introduce tasks to be run by cron.
-
 # m h  dom mon dow   command
 30 2 * * 1 /opt/letsencrypt/letsencrypt-auto renew >> /var/log/le-renew.log
 0 0 4 1 * for i in /etc/webalizer/*.conf; do webalizer -c $i; done;
 
 #Run tracker updater every 6 hours
 0 */4 * * * perl /var/www/trackr.moe/trackr/public_html/_scripts/update_titles.pl > /var/log/cron.log
+
+#Run custom tracker updater every hour (Following Pages etc.)
+0 * * * * perl /var/www/trackr.moe/trackr/public_html/_scripts/update_titles_custom.pl > /var/log/cron.log
 
 #Run site tests
 0 22 * * * perl /var/www/trackr.moe/trackr/public_html/_scripts/test_sites.pl > /var/log/cron.log
