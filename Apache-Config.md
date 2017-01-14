@@ -148,12 +148,23 @@
 
 		# OPTIONS
 		Options -MultiViews -Indexes
-
+		
 		# CACHING
 		<FilesMatch "\.min\.(js|css)$">
 			ExpiresActive On
 			ExpiresDefault "access plus 1 week"
 		</FilesMatch>
+
+		<IfModule mod_headers.c>
+			Header unset ETag
+		</IfModule>
+
+		#Filename-based cache busting
+		<Directory />
+			RewriteEngine On
+			RewriteCond %{REQUEST_FILENAME} !-f
+			RewriteRule ^(.+)\.(\d+)\.(bmp|css|cur|gif|ico|jpe?g|js|png|svgz?|webp|webmanifest)$ $1.$3 [L]
+		</Directory>
 	</VirtualHost>
 </IfModule>
 ```
