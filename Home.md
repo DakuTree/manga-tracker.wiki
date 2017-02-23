@@ -1,6 +1,8 @@
 Welcome to the manga-tracker wiki!
 
 ### Misc Notes
+Google BigQuery for top /r/manga sites linked for 2016+: https://bigquery.cloud.google.com/results/mangatracker-153910:bquijob_3deffac4_15a2fe98530?pli=1
+
 Sites we can't/won't support:
 * One Time Scans (OTScans)
   * No point as they only do one off chapters.
