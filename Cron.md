@@ -10,6 +10,9 @@ crontab
 #Run custom tracker updater every hour (Following Pages etc.)
 0 * * * * perl /var/www/trackr.moe/trackr/public_html/_scripts/update_titles_custom.pl > /var/log/cron.log
 
+#Run title updater once a month.
+0 12 1 * * perl /var/www/trackr.moe/trackr/public_html/_scripts/update_titles.pl > /var/log/cron.log
+
 #Run site tests
 0 22 * * * perl /var/www/trackr.moe/trackr/public_html/_scripts/test_sites.pl > /var/log/cron.log
 
