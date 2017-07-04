@@ -1,5 +1,3 @@
-## Supporting new sites
-
 Want to add support for a new site? Use this guide.
 
 * Create a new site model with the name of site you want to support (Use CamelCase for naming).
