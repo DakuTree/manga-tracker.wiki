@@ -3,7 +3,7 @@ Want to add support for a new site? Use this guide.
 * Create a new site model with the name of site you want to support (Use CamelCase for naming).
   * The site model should use the same format [as the rest](https://github.com/DakuTree/manga-tracker/tree/master/application/models/Tracker/Sites).
 * Update the userscript to support the site. Yet again, same format as the rest.
-  * Also make sure to update version/date.
+  * Also make sure to update version/date, as well as the .meta.js version/data.
 * Create pass/fail tests for the new site in `Sites_Model_test.php`.
 * Generate a new site icons spritesheet with the new favicon.
   * Grab the favicon from the site, resize to 16x16 (if not already), rename it to it's domain name (lowercase, replace dots with dashes if needed) & convert to png then place in `public/assets/img/site_icons`.
