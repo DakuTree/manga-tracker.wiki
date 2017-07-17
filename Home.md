@@ -10,3 +10,5 @@ Sites we can't/won't support:
   * Only has one active series.
 * Yuri-ism
   * Has a mix of doujin one-shots and proper series, which makes it tricky to track effectively.
+* Lezhin/Spottoon
+  * Both these sites lock each chapter behind $$$ which makes tracking a bit pointless. Will see about implementing if we get enough requests however.
