@@ -88,6 +88,13 @@
 		<LocationMatch "/ajax/userscript/(update|report_bug|favourite)$">
 			Header add Access-Control-Allow-Origin "*"
 		</LocationMatch>
+
+		#Filename-based cache busting
+		<Directory /userscripts/assets/>
+			RewriteEngine On
+			RewriteCond %{REQUEST_FILENAME} !-f
+			RewriteRule ^(.+)\.(\d+)\.(bmp|css|cur|gif|ico|jpe?g|js|png|svgz?|webp|webmanifest)$ $1.$3 [L]
+		</Directory>
 	</VirtualHost>
 </IfModule>
 ```
