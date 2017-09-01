@@ -11,3 +11,8 @@ Want to add support for a new site? Use this guide.
   * `[NOTE]` This does not generate the new .css files. This has to be done manually (most likely by admin).
 * Lastly, make sure to update `README.md`, `application/views/Help.php` & `CHANGELOG.md` with the new site support.
 * `[Admin only]` Make sure to update the `tracker_sites` table with the new site so it gets whitelisted.
+
+---
+Alternatively, if you are trying to add support for a FoolSlide site and you can run PHP, you can simply generate everything using our custom tool.
+* Run `php _scripts/generate_foolslide.php BASEURL CLASSNAME` and everything needed will be updated/generated.
+* Example (using an actual site): `php _scripts/generate_foolslide.php https://foolrulez.org/slide/ FoolRulez`
