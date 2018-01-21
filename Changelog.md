@@ -5,6 +5,9 @@ All notable changes to this project will be documented in this file.
 - We've moved to a new server for trackr.moe (so we are no longer sharing with my other sites).  
   This should bring some various improvements...
 
+### Changed
+- Moved the Changelog to the wiki!
+
 ### Fixed
 - More MangaDex tweaking.
 - WebToons should fail properly if RSS doesn't exist.
