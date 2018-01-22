@@ -1,7 +1,20 @@
 # Change Log
 All notable changes to this project will be documented in this file.
 
-## [2018-01-19]
+## [2018-01-21]
+### Added
+- Viewer now has a webtoon mode option. Click on the image file icon on the toolbar to change modes.
+  - This is auto-detected on FoolSlide sites, but not elsewhere yet.
+  - Can't say I'm too happy with the icon, if anyone has any other icon suggestions (from Font Awesome) please poke me on twitter.
+
+### Changed
+- Dashboard title & chapter links now use `target="_blank"`.
+
+### Fixed
+- MangaDex | Chapter URLs work now.
+- MangaDex | Manually fixed all IDs after the Batoto metadata import.
+
+## [2018-01-20]
 - We've moved to a new server for trackr.moe (so we are no longer sharing with my other sites).  
   This should bring some various improvements...
 
