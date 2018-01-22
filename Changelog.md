@@ -1,7 +1,7 @@
 # Change Log
 All notable changes to this project will be documented in this file.
 
-## [2018-01-21]
+## [2018-01-22]
 ### Added
 - Viewer now has a webtoon mode option. Click on the image file icon on the toolbar to change modes.
   - This is auto-detected on FoolSlide sites, but not elsewhere yet.
@@ -9,6 +9,9 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 - Dashboard title & chapter links now use `target="_blank"`.
+- `[Dev]` Userscript now stores each site in it's own file, and loads them via require.
+  - This is a massive help in term of making the userscript easier to develop for. Trying to do anything in the userscript in my IDE used to slow PC to a crawl due to the huge file it had to parse through; no more!
+  - There is still a few issues from all this, but I'll ramble about them in [#121](https://github.com/DakuTree/manga-tracker/issues/121).
 
 ### Fixed
 - MangaDex | Chapter URLs work now.
