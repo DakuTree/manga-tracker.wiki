@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 ## [2018-01-23]
 ### Fixed
 - MangaHere | Images load properly again.
+- Updating from the dashboard updates MAL (if enabled) again.
+  - It seems like after moving to the new way of handling MAL IDs stuff broke. Whoops.
 
 ## [2018-01-22]
 ### Added
