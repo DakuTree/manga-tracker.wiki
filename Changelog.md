@@ -2,10 +2,15 @@
 All notable changes to this project will be documented in this file.
 
 ## [2018-01-23]
+### Changed
+- Batoto is no longer supported as it now RIP.
+  - Series will continue to appear on your list so you can migrate them easier, but the site has been marked as disabled.
+
 ### Fixed
 - MangaHere | Images load properly again.
 - Updating from the dashboard updates MAL (if enabled) again.
   - It seems like after moving to the new way of handling MAL IDs stuff broke. Whoops.
+- WhiteCloudPavilion | www urls now auto-redirect to non-www version.
 
 ## [2018-01-22]
 ### Added
