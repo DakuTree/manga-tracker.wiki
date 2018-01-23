@@ -16,6 +16,7 @@ All notable changes to this project will be documented in this file.
 ### Fixed
 - MangaDex | Chapter URLs work now.
 - MangaDex | Manually fixed all IDs after the Batoto metadata import.
+- MangaDex | Pages no longer fail to load.
 
 ## [2018-01-20]
 - We've moved to a new server for trackr.moe (so we are no longer sharing with my other sites).  
