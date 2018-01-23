@@ -1,6 +1,10 @@
 # Change Log
 All notable changes to this project will be documented in this file.
 
+## [2018-01-23]
+### Fixed
+- MangaHere | Images load properly again.
+
 ## [2018-01-22]
 ### Added
 - Viewer now has a webtoon mode option. Click on the image file icon on the toolbar to change modes.
