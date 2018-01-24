@@ -1,5 +1,9 @@
 All notable changes to this project will be documented in this file.
 
+## [2018-01-24]
+### Fixed
+- MangaDex | Images load properly again.
+
 ## [2018-01-23]
 ### Changed
 - Batoto is no longer supported as it now RIP.
