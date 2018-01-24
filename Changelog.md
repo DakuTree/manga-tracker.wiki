@@ -1,6 +1,9 @@
 All notable changes to this project will be documented in this file.
 
 ## [2018-01-24]
+### Added
+- Initial support for GreaseMonkey 4.
+
 ### Fixed
 - MangaDex | Images load properly again.
 
