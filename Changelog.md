@@ -1,6 +1,9 @@
 All notable changes to this project will be documented in this file.
 
 ## [2018-01-25]
+### Added
+- Support for TukiScans.
+
 ### Changed
 - Help page now mentions GreaseMonkey support.
 
@@ -10,6 +13,7 @@ All notable changes to this project will be documented in this file.
 - Topbar on Dashboard sticks to the top again when scrolling.
   - Thanks to @Vesnyx.
 - Dynasty-Scans works again.
+- `[Dev]` FoolSlide Generator script works again.
 
 ## [2018-01-24]
 ### Added
