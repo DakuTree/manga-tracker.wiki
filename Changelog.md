@@ -1,5 +1,16 @@
 All notable changes to this project will be documented in this file.
 
+## [2018-01-25]
+### Changed
+- Help page now mentions GreaseMonkey support.
+
+### Fixed
+- MangaDex now displays a link to the title page.
+  - Thanks to @Vesnyx.
+- Topbar on Dashboard sticks to the top again when scrolling.
+  - Thanks to @Vesnyx.
+- Dynasty-Scans works again.
+
 ## [2018-01-24]
 ### Added
 - Initial support for GreaseMonkey 4.
