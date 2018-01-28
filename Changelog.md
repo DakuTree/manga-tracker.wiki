@@ -1,5 +1,15 @@
 All notable changes to this project will be documented in this file.
 
+## [2018-01-28]
+### Changed
+- Removed HTML5Shiv & Respond.js.
+  - Although we had these, we use a lot of things that aren't supported on older browsers anyway so it was kind of pointless. This is both on the site & userscript side of things.
+- `[Dev]` Updated various JS/CSS libs.
+
+### Fixed
+- MangaDex | Chapter order is now correct again.
+  - Thanks to @Vesnyx.
+
 ## [2018-01-25]
 ### Added
 - Support for TukiScans.
