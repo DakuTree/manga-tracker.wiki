@@ -1,5 +1,9 @@
 All notable changes to this project will be documented in this file.
 
+## [2018-01-29]
+### Fixed
+- MangaFox | Now works on new domain (fanfox.net).
+
 ## [2018-01-28]
 ### Changed
 - Removed HTML5Shiv & Respond.js.
