@@ -1,5 +1,19 @@
 All notable changes to this project will be documented in this file.
 
+## [2018-01-30]
+### Added
+- Custom Updater Support for various sites.
+  - MangaHere
+  - MangaPanda
+  - MangaStream
+  - MangaCow
+  - Jaiminis Box
+  - ReadMangaToday
+  - Meraki Scans
+  - MangaRock
+  - PsychoPlay
+  - MangaDex
+
 ## [2018-01-29]
 ### Fixed
 - MangaFox | Now works on new domain (fanfox.net).
