@@ -1,5 +1,13 @@
 All notable changes to this project will be documented in this file.
 
+## [2018-01-31]
+### Added
+- Custom Updater Support for various sites.
+  - MangaKakalot
+  - DynastyScans
+  - LOLScans
+  - EGScans
+
 ## [2018-01-30]
 ### Added
 - Custom Updater Support for various sites.
