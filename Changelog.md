@@ -7,6 +7,7 @@ All notable changes to this project will be documented in this file.
   - DynastyScans
   - LOLScans
   - EGScans
+- `[Dev]` Base site class for sites running [GlossyBright](http://xhanch.com/wordpress-theme-glossy-bright/).
 
 ## [2018-01-30]
 ### Added
