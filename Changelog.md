@@ -7,7 +7,9 @@ All notable changes to this project will be documented in this file.
   - DynastyScans
   - LOLScans
   - EGScans
-- `[Dev]` Base site class for sites running [GlossyBright](http://xhanch.com/wordpress-theme-glossy-bright/).
+- `[Dev]` Base site class (both backend & userscript) for sites running [GlossyBright](http://xhanch.com/wordpress-theme-glossy-bright/).
+- `mal:duplicate` search metatag.
+  - Returns everything that has the same MAL ID set across more than one series.
 
 ## [2018-01-30]
 ### Added
