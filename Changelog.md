@@ -1,5 +1,15 @@
 All notable changes to this project will be documented in this file.
 
+## [2018-02-XX] (Not live yet)
+### Added
+- `[Dev]` Added base site classes for sites using Roku.
+- `[Dev]` Added more custom updater tests to those that were missing them.
+- `[Dev]` Added a PHPStorm watcher script for easier development on the userscript.
+
+### Fixed
+- MerakiScans | Custom Updater works again.
+- Various broken tests.
+
 ## [2018-01-31]
 ### Added
 - Custom Updater Support for various sites.
