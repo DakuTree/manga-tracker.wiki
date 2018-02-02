@@ -1,6 +1,11 @@
 All notable changes to this project will be documented in this file.
 
 ## [2018-02-XX] (Not live yet)
+### Fixed
+- MangaRock | Proper chapter ID should now be grabbed.
+  - Seems like we were getting the ID for something else before, whoops...
+
+## [2018-02-02]
 ### Added
 - Support for Soda Scans.
 - Support for Roselia Scanlations.
