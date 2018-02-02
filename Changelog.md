@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 ### Fixed
 - MangaRock | Proper chapter ID should now be grabbed.
   - Seems like we were getting the ID for something else before, whoops...
+- MangaDex | R18 series are properly checked now.
+- MangaDex | Custom Updater works again.
 
 ## [2018-02-02]
 ### Added
@@ -17,6 +19,7 @@ All notable changes to this project will be documented in this file.
 ### Fixed
 - MerakiScans | Custom Updater works again.
 - Various broken tests.
+- GlossyBright site chapter URLs are no longer missing a slash.
 
 ## [2018-01-31]
 ### Added
