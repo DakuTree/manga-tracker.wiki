@@ -1,5 +1,9 @@
 All notable changes to this project will be documented in this file.
 
+## [2018-02-03]
+### Fixed
+- Mangadex | Tracking works again.
+
 ## [2018-02-02]
 ### Added
 - Support for Soda Scans.
