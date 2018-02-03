@@ -1,12 +1,5 @@
 All notable changes to this project will be documented in this file.
 
-## [2018-02-XX] (Not live yet)
-### Fixed
-- MangaRock | Proper chapter ID should now be grabbed.
-  - Seems like we were getting the ID for something else before, whoops...
-- MangaDex | R18 series are properly checked now.
-- MangaDex | Custom Updater works again.
-
 ## [2018-02-02]
 ### Added
 - Support for Soda Scans.
@@ -20,6 +13,12 @@ All notable changes to this project will be documented in this file.
 - MerakiScans | Custom Updater works again.
 - Various broken tests.
 - GlossyBright site chapter URLs are no longer missing a slash.
+- MangaRock | Proper chapter ID should now be grabbed.
+  - Seems like we were getting the ID for something else before, whoops...
+- MangaDex | R18 series are properly checked now.
+- MangaDex | Custom Updater works again.
+- `[Dev]` WebToons | We now make sure that the title response is actually RSS.
+- `[Dev]` WebToons | Moved to using DOMDocument for parsing RSS.
 
 ## [2018-01-31]
 ### Added
