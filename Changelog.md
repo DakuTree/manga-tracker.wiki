@@ -3,6 +3,7 @@ All notable changes to this project will be documented in this file.
 ## [2018-02-XX] (Not live yet)
 ### Changed
 - `[Dev]` MangaFox | Custom Updater now using latest releases, instead of following page.
+- `[Dev]` Batoto | URLs now point to new domain.
 
 ## [2018-02-03]
 ### Fixed
