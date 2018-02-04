@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 - `[Dev]` MangaFox | Custom Updater now using latest releases, instead of following page.
 - `[Dev]` Batoto | URLs now point to new domain.
 
+## [2018-02-04]
+- Did an initial migration for series from Batoto to MangaDex.
+  - This only worked for series that already had a MangaDex entry on our DB. Anything else has yet to be migrated (but is being worked on..).
+
 ## [2018-02-03]
 ### Fixed
 - Mangadex | Tracking works again.
