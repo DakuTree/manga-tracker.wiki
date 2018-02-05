@@ -1,6 +1,7 @@
 All notable changes to this project will be documented in this file.
 
-## [2018-02-XX] (Not live yet)
+## [2018-02-05] (Not live yet)
+### Added
 - `[Dev]` Basic support for title pages with no chapters.
   - Previously we required there to be chapters for the update to be successful, but there is cases where it would probably be good if it successful even if there is no chapters (I.E if the title page still exists, but chapters were removed for whatever reason).
   - The current implementation is pretty hacky, but it's per-site opt-in so it should be fine for now.
@@ -8,6 +9,7 @@ All notable changes to this project will be documented in this file.
 ### Changed
 - `[Dev]` MangaFox | Custom Updater now using latest releases, instead of following page.
 - `[Dev]` Batoto | URLs now point to new domain.
+
 ## [2018-02-04]
 - Did an initial migration for series from Batoto to MangaDex.
   - This only worked for series that already had a MangaDex entry on our DB. Anything else has yet to be migrated (but is being worked on..).
