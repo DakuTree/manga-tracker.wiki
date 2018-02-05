@@ -1,6 +1,6 @@
 All notable changes to this project will be documented in this file.
 
-## [2018-02-05] (Not live yet)
+## [2018-02-05]
 ### Added
 - `[Dev]` Basic support for title pages with no chapters.
   - Previously we required there to be chapters for the update to be successful, but there is cases where it would probably be good if it successful even if there is no chapters (I.E if the title page still exists, but chapters were removed for whatever reason).
