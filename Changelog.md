@@ -10,6 +10,9 @@ All notable changes to this project will be documented in this file.
 - `[Dev]` MangaFox | Custom Updater now using latest releases, instead of following page.
 - `[Dev]` Batoto | URLs now point to new domain.
 
+### Fixed
+- Dashboard status should update again when updating in another tab/window (TamperMonkey only).
+
 ## [2018-02-04]
 - Did an initial migration for series from Batoto to MangaDex.
   - This only worked for series that already had a MangaDex entry on our DB. Anything else has yet to be migrated (but is being worked on..).
