@@ -8,6 +8,7 @@ All notable changes to this project will be documented in this file.
 - HatigarmScans | HTTPS support.
 - MangaDex | Tracking R18 series should work again.
 - GlossyBright sites should custom update properly again.
+- MangaDex | Custom updater works again.
 
 ## [2018-02-05]
 ### Added
