@@ -1,5 +1,9 @@
 All notable changes to this project will be documented in this file.
 
+## [2018-02-07]
+### Added
+- `[Dev]` Monolog + PaperTrail is now used for logging.
+
 ## [2018-02-05]
 ### Added
 - `[Dev]` Basic support for title pages with no chapters.
