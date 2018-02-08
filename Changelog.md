@@ -1,5 +1,12 @@
 All notable changes to this project will be documented in this file.
 
+## [2018-02-08]
+### Fixed
+- Update no longer updates series on disabled sites.
+  - We did have a check for this, but SQL is weird with OR statements.
+- Update no longer updates series where latest_chapter is NULL.
+- `[Dev]` _render_json now always passes some form of JSON.
+
 ## [2018-02-07]
 ### Added
 - `[Dev]` Monolog + PaperTrail is now used for logging.
