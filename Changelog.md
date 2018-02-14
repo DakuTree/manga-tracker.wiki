@@ -1,5 +1,10 @@
 All notable changes to this project will be documented in this file.
 
+## [2018-02-14]
+### Changed
+- Moved over to using Bootstrap 4.
+  - Lots of stuff changed with Bootstrap 4 which should all be fixed. There is a few minor exceptions that I still need to get to, but it's all usable!
+
 ## [2018-02-08]
 ### Fixed
 - Update no longer updates series on disabled sites.
