@@ -4,6 +4,7 @@ All notable changes to this project will be documented in this file.
 ### Changed
 - Moved over to using Bootstrap 4.
   - Lots of stuff changed with Bootstrap 4 which should all be fixed. There is a few minor exceptions that I still need to get to, but it's all usable!
+- Users are no longer logged out when logging in from another device.
 
 ## [2018-02-08]
 ### Fixed
