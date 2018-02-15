@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file.
 ### Added
 - MangaDex | Multi-lang support.
   - Like Batoto, non-english series will be updated slower as we can't easily differentiate when using the custom updater.
+- MangaDex | MAL IDs are now automatically added if they exist on the title page.
+
 ## [2018-02-14]
 ### Changed
 - Moved over to using Bootstrap 4.
