@@ -1,10 +1,17 @@
 All notable changes to this project will be documented in this file.
 
+## [2018-02-15]
+### Added
+- MangaDex | Multi-lang support.
+  - Like Batoto, non-english series will be updated slower as we can't easily differentiate when using the custom updater.
 ## [2018-02-14]
 ### Changed
 - Moved over to using Bootstrap 4.
   - Lots of stuff changed with Bootstrap 4 which should all be fixed. There is a few minor exceptions that I still need to get to, but it's all usable!
 - Users are no longer logged out when logging in from another device.
+
+### Fixed
+- MangaDex | Updating should work again.
 
 ## [2018-02-08]
 ### Fixed
