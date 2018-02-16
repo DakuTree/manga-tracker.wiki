@@ -1,8 +1,12 @@
 All notable changes to this project will be documented in this file.
 
 ## [2018-02-16]
+### Added
+- Userscript will now alert the user if the userscript is out of date.
+
 ### Fixed
 - MangaDex | Webtoons load the userscript now.
+- MangaDex | Chapters labeled as oneshots are now parsed correctly.
 
 ## [2018-02-15]
 ### Added
