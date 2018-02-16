@@ -1,5 +1,9 @@
 All notable changes to this project will be documented in this file.
 
+## [2018-02-16]
+### Fixed
+- MangaDex | Webtoons load the userscript now.
+
 ## [2018-02-15]
 ### Added
 - MangaDex | Multi-lang support.
