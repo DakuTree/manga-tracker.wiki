@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 ### Fixed
 - Additional tweaks to try and allow multi-device logins w/o logging out.
 - MangaHere | Chapter links no longer point to old mobile domain.
+- LOLScans | Webcomic mode is now forced as they no longer support manga mode.
+  - Closes #319.
+- MangaStream | Chapter on dashboard is updated correctly when updating chapter from another tab
+- MAL ID is no longer updated twice, or updated to latest chapter (rather than one you updated to), when updating from another tab with dashboard open
 
 ## [2018-02-16]
 ### Added
