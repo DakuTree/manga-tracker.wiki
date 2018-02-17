@@ -1,5 +1,10 @@
 All notable changes to this project will be documented in this file.
 
+## [2018-02-17]
+### Fixed
+- Additional tweaks to try and allow multi-device logins w/o logging out.
+- MangaHere | Chapter links no longer point to old mobile domain.
+
 ## [2018-02-16]
 ### Added
 - Userscript will now alert the user if the userscript is out of date.
