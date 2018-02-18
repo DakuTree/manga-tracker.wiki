@@ -1,5 +1,9 @@
 All notable changes to this project will be documented in this file.
 
+## [2018-02-18]
+### Fixed
+- Tag editor appears again when clicking edit.
+
 ## [2018-02-17]
 ### Fixed
 - Additional tweaks to try and allow multi-device logins w/o logging out.
