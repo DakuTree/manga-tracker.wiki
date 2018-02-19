@@ -1,5 +1,16 @@
 All notable changes to this project will be documented in this file.
 
+## [2018-02-19]
+### Changed
+- Options page will now notify the user if the userscript is out of date.
+- `[Dev]` Changed $no_chapters_string into a callback, allowing more site-specific checks.
+
+### Fixed
+- Can change categories on the public list again.
+- myMangaReaderCMS should remove page/chapter elements after loading viewer, rather than before.
+- MangaDex | Series that have chapters, but not for the language we are looking for, will no longer throw an error when updating.
+  - This tends to happen when chapters are added, tracked, then removed from MangaDex.
+
 ## [2018-02-18]
 ### Fixed
 - Tag editor appears again when clicking edit.
