@@ -1,5 +1,9 @@
 All notable changes to this project will be documented in this file.
 
+## [2018-02-21]
+### Fixed
+- MangaHere | 1X pages will load properly again when the non-mobile reader is used as an image source.
+
 ## [2018-02-19]
 ### Changed
 - Options page will now notify the user if the userscript is out of date.
