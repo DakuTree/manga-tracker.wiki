@@ -1,5 +1,11 @@
 All notable changes to this project will be documented in this file.
 
+## [2018-02-25]
+### Changed
+- More work on Dashboard 2.0.
+  - Still need some JS work before we move the main site over to this.
+- MangaDex | Custom updater now will now check next page if the latest chapter ID is higher than the last time we checked.
+
 ## [2018-02-21]
 ### Fixed
 - MangaHere | 1X pages will load properly again when the non-mobile reader is used as an image source.
