@@ -1,5 +1,9 @@
 All notable changes to this project will be documented in this file.
 
+## [2018-03-01]
+### Changed
+- MangaDex now uses the mangadex.org domain.
+
 ## [2018-02-25]
 ### Changed
 - More work on Dashboard 2.0.
