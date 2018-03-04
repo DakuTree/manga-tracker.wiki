@@ -1,8 +1,28 @@
 All notable changes to this project will be documented in this file.
 
+## [2018-03-04]
+### Fixed
+- MangaPanda | Moved to HTTPS url.
+- MangaDex | Added an additional check for series with no chapters.
+- MangaDex | Custom updating should now work on later pages again (after url changed).
+- Did an additional fix for MAL updating multiple times when dashboard is open in another tab.
+
+## [2018-03-03]
+### Fixed
+- New users should be able to set API key again.
+
+## [2018-03-02]
+### Fixed
+- `[Dev]` less file watcher now generates it's own CSS file, rather than creating ourselves via stdout.
+
 ## [2018-03-01]
 ### Changed
 - MangaDex now uses the mangadex.org domain.
+- More Dashboard 2.0 work.
+  - Trying out ES6 classes.
+
+### Fixed
+- MangaDex changed their error format for series with no chapters.
 
 ## [2018-02-25]
 ### Changed
