@@ -1,4 +1,35 @@
-All notable changes to this project will be documented in this file.
+All notable changes to this project will be documented in this file.  
+For a more comprehensive list, you can always have a look at our [commit history](https://github.com/DakuTree/manga-tracker/commits/master).
+
+## [2018-03-14]
+### Added
+- Rate Limiting for batch updates!
+  - Added this as we got auto-banned by MangaDex by a bad manual update, whoops!
+
+## [2018-03-13]
+### Fixed
+- MangaDex | Another check for when no chapters exist.
+- MangaDex | Custom Updating works properly now.
+
+## [2018-03-11]
+### Fixed
+- LHTranslation | Works again after URL change.
+- MerakiScans | Custom updater works again.
+- MAL should no longer make multiple updates when dashboard is open.
+- `[Dev]` JS should properly compile when using PHPStorm again.
+
+## [2018-03-07]
+### Fixed
+- MangaDex | Fixed broken xpath (again).
+
+## [2018-03-06]
+### Changed
+- `[Dev]` GM.xmlHttpRequest should pass referer when updating for analytics.
+
+### Fixed
+- MerakiScans | URLs without trailing slashes now load the tracker.
+- MangaDex | Did another fix when checking for the no chapters string.
+- MangaRock | Chapter string is now trimmed to avoid validation errors.
 
 ## [2018-03-04]
 ### Fixed
