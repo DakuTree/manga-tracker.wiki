@@ -1,5 +1,67 @@
 All notable changes to this project will be documented in this file.  
-For a more comprehensive list, you can always have a look at our [commit history](https://github.com/DakuTree/manga-tracker/commits/master).
+For a more comprehensive list (and possibly more up to date list), you can always have a look at our [commit history](https://github.com/DakuTree/manga-tracker/commits/master).
+
+## [2018-04-17]
+### Fixed
+- MangaKakalot | Failure is now thrown if redirected to Manganelo.
+- MangaFox | Fix certain title pages containing bad HTML causing parsing to fail.
+ 
+## [2018-04-16]
+### Fixed
+- MangaRock | Temp fix for userscript not loading when navigating site. (#342)
+- MangaHere | Fix issue with images not loading.
+  - The downside of this is now images will load slower.
+
+## [2018-04-10]
+### Fixed
+- MangaDex | Title update broke again due to date element moving.
+- MangaDex | Chapter list is now reversed.
+
+## [2018-04-09]
+### Fixed
+- MangaDex | Site update broke the reader again...
+- GlossyBright site failure check was reversed by mistake.
+
+## [2018-04-08]
+### Changed
+- Header/Footer now cascades at lower resolution.
+- `site:*` metatag now works without TLD. Helpful for sites that keep changing TLD.
+
+### Fixed
+- Footer should now cascade correctly.
+- MangaDex | Fix broken xpath again.
+
+## [2018-04-06]
+### Fixed
+- MangaDex | Fix broken xpath (yet again from site updates).
+
+## [2018-04-03]
+### Added
+- GlossyBright sites now have failure check.
+
+### Changed
+- MangaDex | Added support for more languages.
+- `[Dev]` Failure string check is now a Failure call instead.
+  - This allows us to do more specific, or multiple checks for each site. Previously it was just a simple "does string exist in content".
+
+### Fixed
+- Webtoons | Now uses HTTPS (#337).
+- `[Dev]` Fixed various foreign keys not cascading on delete.
+- MangaStream | Chapter list now parses correctly if URL contains params for any reason. (#336)
+- DynastyScans | Custom updater should now parse properly.
+
+## [2018-03-26]
+### Changed
+- MangaDex | Allow more chapter name variations.
+ - Old: `(?:(?:v[0-9]+\/)?c[0-9\.v]+|Oneshot|Volume [0-9]+)`
+ - New: `(?:(?:v[0-9]+\/)?c[0-9\.v]+|[0-9a-zA-Z \.]+)`
+
+### Fixed
+- LOLScans - ch[0-9]+ chapters should now be detected properly.
+
+## [2018-03-16]
+### Fixed
+- MangaDex | Site changes broke things again...
 
 ## [2018-03-14]
 ### Added
