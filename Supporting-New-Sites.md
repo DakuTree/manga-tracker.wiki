@@ -10,7 +10,7 @@ Want to add support for a new site? Use this guide.
     * When grabbing the favicon, you could probably use the google favicon tool: https://www.google.com/s2/favicons?domain=DOMAIN
   * Run `generate_spritesheet.php` in the `_scripts` directory. This should update the spritesheet and LESS files.
   * `[NOTE]` This does not generate the new .css files. This has to be done manually (most likely by admin).
-* Lastly, make sure to update `README.md`, `application/views/Help.php` & `CHANGELOG.md` with the new site support.
+* Lastly, make sure to update `README.md` & `application/views/Help.php` with the new site support.
 * `[Admin only]` Make sure to update the `tracker_sites` table with the new site so it gets whitelisted.
 
 ---
