@@ -1,6 +1,15 @@
 All notable changes to this project will be documented in this file.  
 For a more comprehensive list (and possibly more up to date list), you can always have a look at our [commit history](https://github.com/DakuTree/manga-tracker/commits/master).
 
+## [2018-04-22]
+### Added
+- Support for LetItGo Scans.
+- Support for SAScans.
+
+### Changed
+- MangaDex | Removed image server warning.
+- `[Dev]` HTTPS urls are now grabbed correctly.
+
 ## [2018-04-17]
 ### Fixed
 - MangaKakalot | Failure is now thrown if redirected to Manganelo.
