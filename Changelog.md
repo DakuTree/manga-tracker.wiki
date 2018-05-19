@@ -1,6 +1,49 @@
 All notable changes to this project will be documented in this file.  
 For a more comprehensive list (and possibly more up to date list), you can always have a look at our [commit history](https://github.com/DakuTree/manga-tracker/commits/master).
 
+## [2018-05-19]
+### Added
+- unread metatag to dashboard beta.
+
+### Changed
+- Bumped the MAL chapter number limit up to 2500.
+  - Apparently Detective Conan has over 1000 chapters? What the hell.
+
+### Fixed
+- Some Dashboard Beta fixes.
+  - Correct date is now used for rows.
+  - Countdown now has prefixed 0s when required.
+- MangaRock | Script should now load again.
+
+## [2018-05-09]
+### Fixed
+- MangaCow | Icon works again.
+- ZeroScans | Tweaked chapter format.
+
+## [2018-05-08]
+### Added
+- `unread:yes|no` metatag. Useful when sorting by release.
+
+### Changed
+- HelveticaScans | Site now uses HTTPS.
+- MangaCow | Domain changed.
+- Relicensed the project under GPLv2.
+  - Have been wanting to do this for a while.
+
+## [2018-05-05]
+### Added
+- ZeroScans support.
+
+### Changed
+- Report issue description character limit has been bumped to 1000 characters.
+
+### Fixed
+- Failed reports (due to being too long or other issues) will now keep the previous description.
+
+## [2018-04-23]
+### Fixed
+- TamperMonkey & GreaseMonkey on FireFox should work again.
+
 ## [2018-04-22]
 ### Added
 - Support for LetItGo Scans.
