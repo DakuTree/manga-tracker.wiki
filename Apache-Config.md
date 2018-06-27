@@ -2,11 +2,11 @@
 ```apache
 <VirtualHost *:80>
 	ServerName trackr.moe
-	ServerAlias dev.trackr.moe #We probably shouldn't enable this...
 	ServerAlias www.trackr.moe
 
 	ServerAdmin admin@trackr.moe
 
+	DocumentRoot /var/www/trackr.moe/current/public
 	#LogLevel info ssl:warn
 
 	ErrorLog ${APACHE_LOG_DIR}/trackr.moe/error.log
@@ -16,12 +16,7 @@
 	Options -MultiViews -Indexes
 
 	#Redirect non-www to www & http to https
-	<If "%{HTTP_HOST} == 'dev.trackr.moe'">
-		Redirect permanent / https://dev.trackr.moe/
-	</If>
-	<Else>
-		Redirect permanent / https://trackr.moe/
-	</Else>
+	Redirect permanent / https://trackr.moe/
 </VirtualHost>
 ```
 
@@ -30,12 +25,11 @@
 <IfModule mod_ssl.c>
 	<VirtualHost *:443>
 		ServerName trackr.moe
-		ServerAlias dev.trackr.moe #We probably shouldn't enable this...
 		ServerAlias www.trackr.moe
 
 		ServerAdmin admin@trackr.moe
 
-		VirtualDocumentRoot /var/www/trackr.moe/%1/public_html/public
+		DocumentRoot /var/www/trackr.moe/current/public
 		#LogLevel info ssl:warn
 
 		ErrorLog ${APACHE_LOG_DIR}/trackr.moe/error.log
@@ -45,9 +39,9 @@
 		Header always set Strict-Transport-Security "max-age=16070400; includeSubDomains"
 
 		#SSL
-		SSLCertificateFile /etc/letsencrypt/live/static.trackr.moe/fullchain.pem
-		SSLCertificateKeyFile /etc/letsencrypt/live/static.trackr.moe/privkey.pem
 		Include /etc/letsencrypt/options-ssl-apache.conf
+		SSLCertificateFile /etc/letsencrypt/live/trackr.moe/fullchain.pem
+		SSLCertificateKeyFile /etc/letsencrypt/live/trackr.moe/privkey.pem
 
 		#Redirect www to non-www
 		<If "%{HTTP_HOST} == 'www.trackr.moe'">
@@ -64,19 +58,12 @@
 		</FilesMatch>
 
 		### SETUP ENVIROMENT ###
-		SetEnvIf Host trackr.moe$      CI_ENV=production
-		SetEnvIf Host dev.trackr.moe$  CI_ENV=development
+		SetEnv CI_ENV production
 
 		# Rewrite favicon & index.php
 		# LogLevel alert rewrite:trace6
 		<Directory />
 			RewriteEngine On
-
-			#TODO: Remove this on production.
-			RewriteCond %{HTTP_HOST} ^trackr.moe [NC]
-			RewriteRule favicon\.ico$ favicon.production.ico [NC,QSA]
-			RewriteCond %{HTTP_HOST} ^dev.trackr.moe$ [NC]
-			RewriteRule favicon\.ico$ favicon.development.ico [NC,QSA]
 
 			RewriteCond %{REQUEST_FILENAME} !-f
 			RewriteCond %{REQUEST_FILENAME} !-d
@@ -85,17 +72,37 @@
 		</Directory>
 
 		#TEMP | Allow CORS for userscript
-		<LocationMatch "/ajax/userscript/(update|report_bug|favourite)$">
+		<LocationMatch "/ajax/userscript/(update|favourite)$">
 			Header add Access-Control-Allow-Origin "*"
 		</LocationMatch>
 
+		#Filename-based cache busting
+		# <DirectoryMatch "^/userscripts/(assets|sites)/">
+			# RewriteEngine On
+			# RewriteCond %{REQUEST_FILENAME} !-f
+			# RewriteRule ^(.+)\.(\d+)\.(bmp|css|cur|gif|ico|jpe?g|js|png|svgz?|webp|webmanifest)$ $1.$3 [L]
+		# </DirectoryMatch>
+		
 		#Filename-based cache busting
 		<DirectoryMatch /userscripts/assets/>
 			RewriteEngine On
 			RewriteCond %{REQUEST_FILENAME} !-f
 			RewriteRule ^(.+)\.(\d+)\.(bmp|css|cur|gif|ico|jpe?g|js|png|svgz?|webp|webmanifest)$ $1.$3 [L]
 		</DirectoryMatch>
-	</VirtualHost>
+
+		#Filename-based cache busting
+		<DirectoryMatch /userscripts/sites/>
+			RewriteEngine On
+			RewriteCond %{REQUEST_FILENAME} !-f
+			RewriteRule ^(.+)\.(\d+)\.(bmp|css|cur|gif|ico|jpe?g|js|png|svgz?|webp|webmanifest)$ $1.$3 [L]
+		</DirectoryMatch>
+
+		# Whoops, apparently this was front-facting at some point. This is a temp solution to remove from google.
+		<Location /debug>
+			RewriteCond %{REMOTE_ADDR} !^111.222.333.444$
+			RewriteRule ^ - [R=404,L]
+		</Location>
+</VirtualHost>
 </IfModule>
 ```
 
@@ -103,7 +110,8 @@
 ```apache
 <VirtualHost *:80>
 	ServerName static.trackr.moe
-	ServerAlias static.dev.trackr.moe
+
+	DocumentRoot /var/www/trackr.moe/current/public/assets
 
 	ServerAdmin admin@trackr.moe
 
@@ -116,13 +124,9 @@
 	Options -MultiViews -Indexes
 
 	#Redirect http to https
-	<If "%{HTTP_HOST} == 'static.dev.trackr.moe'">
-		Redirect permanent / https://static.dev.trackr.moe/
-	</If>
-	<Else>
-		Redirect permanent / http://static.trackr.moe
-	</Else>
+	Redirect permanent / https://static.trackr.moe/
 </VirtualHost>
+
 ```
 
 ##### static.trackr.moe-le-ssl.conf
@@ -130,11 +134,10 @@
 <IfModule mod_ssl.c>
 	<VirtualHost *:443>
 		ServerName static.trackr.moe
-		ServerAlias static.dev.trackr.moe #We probably shouldn't enable this..
 
 		ServerAdmin admin@trackr.moe
 
-		VirtualDocumentRoot /var/www/trackr.moe/%2/public_html/public/assets
+		DocumentRoot /var/www/trackr.moe/current/public/assets
 		#LogLevel info ssl:warn
 
 		ErrorLog ${APACHE_LOG_DIR}/trackr.moe/error.log
@@ -144,14 +147,9 @@
 		Header always set Strict-Transport-Security "max-age=16070400; includeSubDomains"
 
 		#SSL
-		SSLCertificateFile /etc/letsencrypt/live/static.trackr.moe/fullchain.pem
-		SSLCertificateKeyFile /etc/letsencrypt/live/static.trackr.moe/privkey.pem
 		Include /etc/letsencrypt/options-ssl-apache.conf
-
-		#Restrict dev to local
-		<If "%{HTTP_HOST} == 'dev.static.trackr.moe'">
-			Require expr %{REMOTE_ADDR} == '-'
-		</If>
+		SSLCertificateFile /etc/letsencrypt/live/trackr.moe/fullchain.pem
+		SSLCertificateKeyFile /etc/letsencrypt/live/trackr.moe/privkey.pem
 
 		# OPTIONS
 		Options -MultiViews -Indexes
@@ -172,6 +170,7 @@
 			RewriteCond %{REQUEST_FILENAME} !-f
 			RewriteRule ^(.+)\.(\d+)\.(bmp|css|cur|gif|ico|jpe?g|js|png|svgz?|webp|webmanifest)$ $1.$3 [L]
 		</Directory>
-	</VirtualHost>
+</VirtualHost>
 </IfModule>
+
 ```
