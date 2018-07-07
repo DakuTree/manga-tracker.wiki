@@ -1,6 +1,8 @@
 All notable changes to this project will be documented in this file.  
 For a more comprehensive list (and possibly more up to date list), you can always have a look at our [commit history](https://github.com/DakuTree/manga-tracker/commits/master).
 
+_This is not up to date. Please check the commit history listed above instead_
+
 ## [2018-05-19]
 ### Added
 - unread metatag to dashboard beta.
