@@ -1,7 +1,183 @@
 All notable changes to this project will be documented in this file.  
 For a more comprehensive list (and possibly more up to date list), you can always have a look at our [commit history](https://github.com/DakuTree/manga-tracker/commits/master).
 
-_This is not up to date. Please check the commit history listed above instead_
+_This may not up to date. Please check the commit history listed above for complete list of changes_
+
+## [2018-07-17]
+### Added
+- Userscript now has a generic function for WPManga sites.
+- TrashScanlations support.
+
+### Changed
+- Report issue page now mentions using Github for feature requests.
+- README no longer lists sites supported.
+
+## [2018-07-16]
+### Added
+- Maintenance mode.
+  - This displays before symlink'ing the new deploy, and toggles after it is successful.
+
+### Fixed
+- JaiminisBox | Custom updater now works on decimal chapters.
+
+## [2018-07-12]
+### Changed
+- More Docker & Deploy script improvements.
+- Update notification now returns false when below 1.11.4 due to conflicting namespaces.
+
+### Fixed
+- ElPsyCongroo | New domain is kongroo, not congroo.
+- MangaRock | Fixed various issues with bad chapters.
+
+## [2018-07-11]
+### Added
+- Userscript LESS is now loaded on development (must be using dev version of script).
+
+### Changed
+- Userscript viewer style tweaks.
+- Userscript now uses manga-tracker repo as namespace.
+- Userscript no longer gives warning if higher version than server.
+- Userscript now only uses unsafeWindow when required.
+
+## [2018-07-10]
+### Added
+- Individual favouriting of pages.
+
+### Changed
+- Pages now refresh on expired session (after showing popup).
+- AdminPanel | Complete messages are now displayed as a notice.
+- AdminPanel | Populate DB now also populates favourite DB.
+
+### Fixed
+- MangaDex (Beta) | Normal site name is now sent when using beta.
+
+## [2018-07-09]
+### Added
+- AdminPanel | Option to populate DB when on dev (for testing purposes).
+- Icons are now compiled on deploy, and are loaded uncompiled on development.
+
+### Changed
+- More Docker fixes/improvements.
+- Marking a series as read/ignored will now display the reset sort button.
+- PNGCrushed icons.
+
+## [2018-07-08]
+### Added
+- Reset sort button.
+
+### Changed
+- More docker improvements.
+- MangaDex (Beta) | Chapters without volume/chapter info are now considered as oneshots.
+
+## [2018-07-07]
+### Added
+- beta.mangadex support
+  - A proper API, and one that actually returns what we want! A miracle!
+
+### Fixed
+- More Docker fixes.
+- Series with no tags should no longer incorrectly show the tag element.
+
+## [2018-07-06]
+### Changed
+- MangaRock | Relaxed chapter format to lower error rate.
+  - Is it so hard to have a proper chapter format?
+- MangaKakalot | More error catching 
+
+### Fixed
+- Dashboard using the wrong controller.
+
+## [2018-07-03]
+### Changed
+- MangaDex | Tweaked chapter format.
+
+## [2018-07-02]
+### Added
+- Hard ratelimit for all sites, incase cache fails again.
+
+## [2018-07-01]
+### Changed
+- Lowered MangaDex ratelimit to 500.
+
+## [2018-06-30]
+### Changed
+- Deploy script improvements.
+- ElPsyCongroo | Added domain variant.
+
+## [2018-06-29]
+### Fixed
+- Dashboard not updating when updating from another tab.
+
+## [2018-06-28]
+### Changed
+- Deploy script improvements.
+
+## [2018-06-27]
+### Added
+- Deploy script which utilizes Deployer.
+  - This thing is extremely useful!
+
+### Changed
+- Favicons are no longer separated by environment.
+
+
+## [2018-06-19]
+### Changed
+- Updated tracker_sites.json with recent site data.
+- Dashboard and Frontpage have been split into two controllers.
+- Dashboard is now located at /user/dashboard, rather than /
+- Docker improvements.
+
+## [2018-06-16]
+### Added
+- `[Dev]` Secure config files are now loaded from config/_secure.
+  - This allows us to more easily commit changes to config, without having to worry about accidentally leaking passwords / API keys.
+- `[Dev]` Extended the Parsedown library to allow custom tweaks.
+- Notices are now global, and are always loaded and displayed if possible.
+
+### Changed
+- More Docker improvements/fixes.
+- Simplify setting site title.
+- CSRF improvements.
+- Style changes.
+- Remove CI version from footer debug info for security reasons.
+  - While I like having this, it probably isn't safe.
+
+### Fixed
+- DB Caching works again.
+
+## [2018-06-14]
+### Changed
+- EGScans | Tweaked chapter format.
+- `[Dev]` More Docker improvements.
+
+## [2018-06-13]
+### Changed
+- `[Dev]` Merged chmod_config with setup script.
+- `[Dev]` CI-phpunit-test is now silent when updating.
+- 
+### Fixed
+- Various Docker fixes/improvements.
+- HatigarmScans | Chapters with dashes now work.
+- Compiled files are now only loaded on dev.
+
+## [2018-06-12]
+### Added
+- `[Dev]` Initial support for Docker.
+
+### Fixed
+- Misc bugs.
+
+## [2018-05-29]
+### Added
+- NaniScans support.
+
+### Changed
+- HatigarmScans | New URL.
+
+## [2018-05-23]
+### Changed
+- MangaDex | Auto-redirect to non-www version of site.
 
 ## [2018-05-19]
 ### Added
