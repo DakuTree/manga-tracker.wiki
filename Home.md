@@ -9,4 +9,4 @@ Sites we can't/won't support:
 * Lezhin/Spottoon
   * Both these sites lock each chapter behind $$$ which makes tracking a bit pointless. Will see about implementing if we get enough requests however.
 * (New) Bato.to
-  * The domain was bought by folks who are just trying to make some easy cash due to the popularity of the domain. 
+  * The domain was bought by folks who are just trying to make some easy cash due to the popularity of the domain. Not supporting it.
